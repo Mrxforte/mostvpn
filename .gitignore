@@ -7,3 +7,9 @@ build/
 **/ephemeral/
 **/Generated.xcconfig
 **/flutter_export_environment.sh
+
+.env
+**/.env
+**/__pycache__/
+**/.pytest_cache/
+*.db
