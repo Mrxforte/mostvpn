@@ -18,6 +18,7 @@ MOSTVPN — прототип интерфейса VPN-клиента для мо
 | Главная | ![Главная](docs/design/mobile/home-mockup.jpg) |
 | Локации | ![Локации](docs/design/mobile/locations-mockup.jpg) |
 | Добавление ключа VLESS | ![Ключ VLESS](docs/design/mobile/vless-key-mockup.jpg) |
+| Настройки | ![Настройки](docs/design/mobile/settings-mockup.jpg) |
 
 ### Настольное приложение
 
@@ -25,7 +26,8 @@ MOSTVPN — прототип интерфейса VPN-клиента для мо
 | --- | --- |
 | Главная | ![Главная](docs/design/desktop/home-mockup.jpg) |
 | Локации | ![Локации](docs/design/desktop/locations-mockup.jpg) |
-| Ключи и настройки | ![Ключи и настройки](docs/design/desktop/keys-settings-mockup.jpg) |
+| Ключи | ![Ключи](docs/design/desktop/keys-mockup.jpg) |
+| Настройки | ![Настройки](docs/design/desktop/settings-mockup.jpg) |
 
 ### Веб-кабинет
 
@@ -33,6 +35,7 @@ MOSTVPN — прототип интерфейса VPN-клиента для мо
 | --- | --- |
 | Обзор | ![Обзор](docs/design/web/dashboard-mockup.jpg) |
 | Ключи | ![Ключи](docs/design/web/keys-mockup.jpg) |
+| Устройства | ![Устройства](docs/design/web/devices-mockup.jpg) |
 | Настройки на узком экране | ![Настройки](docs/design/web/mobile-settings-mockup.jpg) |
 
 ## Исходный код
