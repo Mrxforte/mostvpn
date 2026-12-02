@@ -1,38 +1,55 @@
-# MostVPN
+# MOSTVPN — интерфейс MVP
 
-MostVPN — Android VPN ilovasi loyihasi. Ushbu repozitoriy dastlab MVP talablari va foydalaniladigan komponentlarning litsenziya tekshiruvi uchun ochildi. Hozircha ishlaydigan VPN servisi yoki ilova mavjud emas.
+MOSTVPN — прототип интерфейса VPN-клиента для мобильных и настольных устройств и отдельного веб-кабинета. **Реальное VPN-подключение, сервер, оплата, подписки и Telegram-бот пока не реализованы.** Надписи об активном подключении на концептуальных изображениях являются примерами дизайна; работающий интерфейс по умолчанию показывает «Не подключено».
 
-> Holat: avtomatik tanlash uchun Dart mantiqi va testlar qo‘shildi. Flutter loyiha skeleti, haqiqiy VPN yadrolari, server va platforma integratsiyasi hali mavjud emas. [Ulanish siyosati](docs/connection-policy.md).
+## Концепция и отдельные экраны
 
-## MVP talablari (dastlabki)
+Иллюстрации ниже — **дизайн-макеты**, а не снимки запущенного приложения. Они хранятся в репозитории и открываются прямо на GitHub. Часть деталей концепции (фон с горами, полноценный экран настроек и некоторые состояния) ещё не перенесена в код. Снимки кода появятся отдельно после сборки и визуальной проверки.
 
-- Android ilovasi: ro‘yxatdan o‘tish/kirish, server tanlash, ulanish/uzish, ulanish holati va xatolarni ko‘rsatish.
-- Backend: hisoblar, obuna holati, serverlar ro‘yxati va foydalanuvchiga ulanish konfiguratsiyasini xavfsiz yetkazish.
-- VPN infratuzilmasi: tanlanadigan protokol va server konfiguratsiyasi bo‘yicha kichik sinov muhiti; ulanish, uzilish, DNS va trafik oqimini tekshirish.
-- Xavfsizlik: sirlarni repozitoriyga joylamaslik, minimal diagnostika ma’lumoti yig‘ish, vaqtida yangilash va foydalanuvchi ma’lumotlarini himoyalash.
-- Sinov: bitta Android qurilmada asosiy ulanish oqimi va serverga yuklama xarajatini o‘lchash.
+### Общая композиция
 
-Protokol (masalan, WireGuard yoki VLESS), to‘lov provayderi, tarif va arxitektura xarajat hamda texnik sinovlardan keyin tanlanadi. «Cheksiz trafik» taklifi uchun server trafik narxi va foydalanish chegaralari alohida hisoblanadi.
+![Общая концепция](docs/design/overview/approved-concept.jpg)
 
-## Kod va litsenziya tekshiruvi
+### Мобильное приложение
 
-Tashqi kodni qo‘shishdan oldin quyidagilarni qayd etish kerak:
+| Экран | Макет |
+| --- | --- |
+| Заставка | ![Заставка](docs/design/mobile/splash-mockup.jpg) |
+| Главная | ![Главная](docs/design/mobile/home-mockup.jpg) |
+| Локации | ![Локации](docs/design/mobile/locations-mockup.jpg) |
+| Добавление ключа VLESS | ![Ключ VLESS](docs/design/mobile/vless-key-mockup.jpg) |
 
-1. Manba havolasi, muallifi, aniq versiyasi va LICENSE faylini tekshirish.
-2. Tijoratda foydalanish, o‘zgartirish va qayta tarqatish shartlarini aniqlash.
-3. Ilova, backend, VPN yadro/protokol kutubxonalari, ikonka, shrift va boshqa aktivlar litsenziyalarini alohida qayd etish.
-4. CodeCanyon shabloni tanlansa, tegishli litsenziya turi, bitta mahsulot/oxirgi foydalanuvchidan haq olish qoidalari va qo‘shimcha kutubxonalar huquqlarini sotib olishdan avval tekshirish.
-5. Uchinchi tomon bildirishnomalari va manba kodini oshkor qilish majburiyati mavjudligini aniqlash.
+### Настольное приложение
 
-**Hozirgi holat:** hech qanday shablon yoki uchinchi tomon kodi tanlanmagan; litsenziyalar tasdiqlanmagan.
+| Экран | Макет |
+| --- | --- |
+| Главная | ![Главная](docs/design/desktop/home-mockup.jpg) |
+| Локации | ![Локации](docs/design/desktop/locations-mockup.jpg) |
+| Ключи и настройки | ![Ключи и настройки](docs/design/desktop/keys-settings-mockup.jpg) |
 
-## Keyingi qarorlar
+### Веб-кабинет
 
-- Dastlabki bozor va server hududi.
-- Protokolning real qurilmalarda ishlashi.
-- Oylik trafik va server xarajati; tarifning foyda chegarasi.
-- Noldan ishlab chiqish yoki litsenziyasi mos tayyor shablondan foydalanish.
+| Экран | Макет |
+| --- | --- |
+| Обзор | ![Обзор](docs/design/web/dashboard-mockup.jpg) |
+| Ключи | ![Ключи](docs/design/web/keys-mockup.jpg) |
+| Настройки на узком экране | ![Настройки](docs/design/web/mobile-settings-mockup.jpg) |
 
-## Litsenziya
+## Исходный код
 
-MostVPN loyihasi uchun litsenziya hali tanlanmagan. Public repozitoriy koddan erkin foydalanishga ruxsat beradi degani emas.
+- `apps/client`: Flutter-интерфейс Android, iOS и настольных систем; адаптивные главная, локации, настройки и окно импорта ключа. Кнопка питания сообщает, что сервер ещё не настроен. Импорт ключа не сохраняет секрет и пока недоступен.
+- `apps/web`: адаптивный веб-кабинет на HTML/CSS/JavaScript. Открывайте `apps/web/index.html` локально или через статический сервер. Веб-страница **не создаёт системный VPN-туннель**.
+- `apps/client/assets/flags`: изображения флагов FI, DE, NL, SE. Они нарисованы из геометрических элементов государственных флагов. В Flutter пока используются обозначения стран вместо PNG-флагов; это известное визуальное отличие.
+- `apps/client/lib/connection/failover.dart`: предварительный порядок протоколов. Нативные VPN-движки и проверка реального трафика отсутствуют.
+
+## Запуск и проверка
+
+В среде с установленным Flutter SDK выполните: `cd apps/client && flutter create --platforms=android,ios,windows,macos,linux . && flutter pub get && flutter analyze && flutter test && flutter run`. Генерацию платформенных каталогов требуется проверить на каждой целевой ОС. Тесты и сборки Flutter **не запускались** в текущей рабочей среде, где SDK отсутствует. Код требует проверки компиляцией и доработки по результатам.
+
+Веб-код проверен командой `node --check apps/web/app.js`; интерактивный браузерный прогон и снимки работающей страницы не получены, поскольку доступный Chromium не запускается. Изображения выше не выдаются за результат такого прогона.
+
+## Что требуется до выпуска
+
+Реальные серверы и VPN-адаптеры Xray/AmneziaWG; безопасное хранение ключей; проверка DNS и трафика через туннель; полноценная локализация, заставка и точная визуальная сверка скриншотов; тесты на устройствах и сетях России; backend, Telegram-бот и платежи. Пока нет проверенного туннеля, статус «Подключено» показывать нельзя.
+
+Лицензия на исходный код проекта ещё не выбрана. Публичный репозиторий сам по себе не разрешает повторное использование кода.
