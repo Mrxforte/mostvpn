@@ -2,6 +2,8 @@
 
 MostVPN — Android VPN ilovasi loyihasi. Ushbu repozitoriy dastlab MVP talablari va foydalaniladigan komponentlarning litsenziya tekshiruvi uchun ochildi. Hozircha ishlaydigan VPN servisi yoki ilova mavjud emas.
 
+> Holat: avtomatik tanlash uchun Dart mantiqi va testlar qo‘shildi. Flutter loyiha skeleti, haqiqiy VPN yadrolari, server va platforma integratsiyasi hali mavjud emas. [Ulanish siyosati](docs/connection-policy.md).
+
 ## MVP talablari (dastlabki)
 
 - Android ilovasi: ro‘yxatdan o‘tish/kirish, server tanlash, ulanish/uzish, ulanish holati va xatolarni ko‘rsatish.
