@@ -57,11 +57,11 @@ class FailoverController {
     final previous = active;
     await adapter.disconnect();
     active = null;
-    final alternatives = [
-      ...endpoints.where((e) => e.id != previous?.id),
-      if (previous != null) ...endpoints.where((e) => e.id == previous.id),
-    ];
-    return connect(alternatives);
+    final alternatives = endpoints.where((e) => e.id != previous?.id).toList();
+    final replacement = await connect(alternatives);
+    if (replacement != null || _stopped || previous == null) return replacement;
+    // Only retry the previous endpoint when every alternative has failed.
+    return connect(endpoints.where((e) => e.id == previous.id).toList());
   }
 
   Future<void> stop() async {
