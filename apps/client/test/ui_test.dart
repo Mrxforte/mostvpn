@@ -14,6 +14,8 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(const MostVpnApp());
+      expect(find.text('MOSTVPN'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 850));
       expect(find.text('Не подключено'), findsWidgets);
       expect(find.text('Подключено'), findsNothing);
       expect(tester.takeException(), isNull);

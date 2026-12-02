@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'dart:async';
 import 'app/theme.dart';
 import 'app/strings.dart';
 import 'shared/widgets/aura_button.dart';
@@ -13,10 +14,27 @@ class MostVpnApp extends StatefulWidget {
 }
 class _MostVpnAppState extends State<MostVpnApp> {
   bool english = false;
+  bool splash = true;
+  Timer? startup;
+  @override void initState() { super.initState(); startup = Timer(const Duration(milliseconds: 800), () { if (mounted) setState(() => splash = false); }); }
+  @override void dispose() { startup?.cancel(); super.dispose(); }
   @override Widget build(BuildContext context) => MaterialApp(
     title: 'MOSTVPN', debugShowCheckedModeBanner: false, theme: mostTheme(),
-    home: MostHome(english: english, toggleLanguage: () => setState(() => english = !english)),
+    home: splash ? const MostSplash() : MostHome(english: english, toggleLanguage: () => setState(() => english = !english)),
   );
+}
+
+class MostSplash extends StatelessWidget {
+  const MostSplash({super.key});
+  @override Widget build(BuildContext context) => Scaffold(backgroundColor: Palette.forest, body: SafeArea(child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+    const Icon(Icons.landscape_rounded, color: Palette.gold, size: 72),
+    const SizedBox(height: 12),
+    const Text('MOSTVPN', style: TextStyle(color: Palette.cream, fontSize: 28, fontWeight: FontWeight.bold)),
+    const SizedBox(height: 8),
+    const Text('Надёжное соединение', style: TextStyle(color: Color(0xFFC3D4C8), fontSize: 14)),
+    const SizedBox(height: 28),
+    const SizedBox(width: 42, child: LinearProgressIndicator(color: Palette.sage, backgroundColor: Palette.deep)),
+  ]))));
 }
 
 class MostHome extends StatefulWidget {
@@ -50,7 +68,7 @@ class _MostHomeState extends State<MostHome> {
   Widget brand({bool light = false}) => Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.landscape_rounded, color: Palette.gold, size: 30), const SizedBox(width: 8), Text('MOSTVPN', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: light ? Palette.cream : Palette.ink))]);
   Widget langButton({bool light = false}) => OutlinedButton(onPressed: widget.toggleLanguage, style: OutlinedButton.styleFrom(foregroundColor: light ? Palette.cream : Palette.green, side: BorderSide(color: light ? Palette.sage : Palette.border)), child: Text(widget.english ? 'English' : 'Русский'));
   Widget locationTile((String,String,String,String,String) c, {bool dark = false}) => Material(color: dark ? Palette.deep : Colors.white, borderRadius: BorderRadius.circular(14), child: ListTile(
-    leading: Container(width: 36, height: 28, alignment: Alignment.center, decoration: BoxDecoration(color: dark ? Palette.green : Palette.card, borderRadius: BorderRadius.circular(5)), child: Text(c.$1, style: TextStyle(color: dark ? Palette.cream : Palette.ink, fontWeight: FontWeight.bold))),
+    leading: ClipRRect(borderRadius: BorderRadius.circular(4), child: Image.asset('assets/flags/${c.$1.toLowerCase()}.png', width: 36, height: 28, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Text(c.$1))),
     title: Text(country(c), style: TextStyle(color: dark ? Palette.cream : Palette.ink, fontWeight: FontWeight.w600)), subtitle: Text(city(c), style: TextStyle(color: dark ? Palette.sage : Palette.green)), trailing: Icon(selected == c.$1 ? Icons.check_circle : Icons.chevron_right, color: Palette.emerald),
     onTap: () => setState(() { selected = c.$1; tab = 0; }),
   ));
