@@ -34,3 +34,29 @@
 - Лимит устройств ограничивает регистрацию в API. Для реального лимита подключений необходим учёт и отзыв ключей непосредственно в VPN-движке. Владелец URL подписки может скопировать его; при утечке немедленно выпустите новый URL. Выход из JWT не отзывает уже выданный URL.
 - URL подписки содержит секрет: отключите журналирование полного пути на reverse proxy. Используйте HTTPS, лимиты запросов на регистрацию/вход/URL подписки, резервные копии базы, управление ключами шифрования и миграции схемы. `create_all` создаёт начальную схему, но не выполняет миграции при изменениях модели.
 - Доступ через Telegram, автоматический биллинг, интеграция платёжного провайдера и развёртывание VPN-узлов сюда не входят. Нельзя считать поле `subscription_active` подтверждением оплаты: только администратор вручную выдаёт срок.
+
+
+## Namecheap Linux VPS
+
+The supported installer target is Ubuntu 24.04 LTS on amd64 or arm64. From a fresh VPS, install Git, clone this repository, then run:
+
+    sudo bash deploy/install-namecheap-ubuntu2404.sh
+
+The installer installs Docker Engine and the Compose plugin, verifies Docker, creates a private root-level .env only when one does not exist, and registers the mostvpn-compose systemd unit. It does not overwrite an existing .env or delete the PostgreSQL pgdata volume. The API is bound to 127.0.0.1:8000; configure HTTPS reverse proxy before public access. It does not install Xray/AmneziaWG or provision VPN users.
+
+Before updates, create a PostgreSQL backup:
+
+    umask 077
+    mkdir -p backups
+    docker compose exec -T db pg_dump -U mostvpn -d mostvpn -Fc > backups/mostvpn-$(date -u +%Y%m%dT%H%M%SZ).dump
+
+For restore, stop API writes, preserve the current database separately, and restore only a verified dump. pg_restore with --clean replaces existing database objects; do not run it casually. Keep backups off the VPS and test restores on a separate database.
+
+## Verified implementation scope and limitations
+
+- The API is currently a small FastAPI control-plane monolith. HTTP routes in mostvpn_api/app.py directly use SQLAlchemy sessions and ORM models. Feature-based presentation/application/domain/infrastructure layers and repository ports are not yet implemented.
+- SQLAlchemy create_all creates missing tables but does not migrate existing schemas. Alembic migrations are not present. Back up existing databases before schema changes; create_all is not a migration system.
+- SQLite connections now enable PRAGMA foreign_keys=ON so declared ON DELETE CASCADE constraints are enforced. PostgreSQL remains recommended for VPS deployments.
+- Node healthy status is manually set by an operator, not checked by a worker. Device limits currently constrain API fingerprints only; they do not enforce one physical device or limit active VPN tunnels.
+- Telegram bot/admin API, payment providers, verified payment webhooks, encrypted billing credential management, node-agent, automatic Xray/AmneziaWG provisioning and revocation, and relay mode are not implemented. Subscription periods are granted manually by an administrator.
+- The Namecheap installer deploys only the API and PostgreSQL via Docker Compose. Python API does not carry VPN traffic.
