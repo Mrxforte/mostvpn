@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "apps/api/**"
+      - "deploy/**"
       - ".github/workflows/api-checks.yml"
   pull_request:
     paths:
       - "apps/api/**"
+      - "deploy/**"
       - ".github/workflows/api-checks.yml"
 
 permissions:
@@ -34,3 +36,5 @@ jobs:
       - name: Compile Python sources
         working-directory: apps/api
         run: python -m compileall -q mostvpn_api tests
+      - name: Validate Linux installer syntax
+        run: bash -n deploy/install-namecheap-ubuntu2404.sh
